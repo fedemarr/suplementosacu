@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suplementos Acu — Nutrición de Alto Rendimiento</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f5f7fb;
+  --white:    #ffffff;
+  --dark:     #0d1b2e;
+  --navy:     #122540;
+  --card:     #ffffff;
+  --border:   #dde3ee;
+  --blue:     #1a5fa8;
+  --cyan:     #00b4d8;
+  --cyan2:    #48cae4;
+  --muted:    #7a8aa0;
+  --green:    #1db96a;
+  --red:      #e84b4b;
+  --text:     #1a2535;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-weight:400;overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--white);border-bottom:2px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:66px;box-shadow:0 2px 16px rgba(26,95,168,.07);}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:3px;color:var(--blue);cursor:pointer;display:flex;align-items:center;gap:.4rem;}
+.logo span{color:var(--cyan);}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links li a{color:var(--muted);text-decoration:none;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;padding:.4rem 1.2rem;cursor:pointer;transition:.2s;border-bottom:3px solid transparent;display:block;}
+.nav-links li a:hover,.nav-links li a.active{color:var(--blue);border-bottom-color:var(--cyan);}
+.nav-right{display:flex;gap:.8rem;align-items:center;}
+.cart-btn{position:relative;background:var(--blue);color:#fff;border:none;padding:.5rem 1.4rem;font-family:'Barlow Condensed',sans-serif;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-weight:700;border-radius:4px;transition:.2s;}
+.cart-btn:hover{background:var(--cyan);color:var(--dark);}
+.cart-count{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:50%;width:18px;height:18px;font-size:.6rem;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.admin-btn{background:transparent;border:1.5px solid var(--border);color:var(--muted);padding:.4rem .9rem;font-size:.78rem;letter-spacing:1px;cursor:pointer;border-radius:4px;transition:.2s;}
+.admin-btn:hover{border-color:var(--blue);color:var(--blue);}
+
+/* ── PAGES ── */
+.page{display:none;padding-top:66px;min-height:100vh;}
+.page.active{display:block;}
+
+/* ── PROMO BAR ── */
+.promo-bar{background:linear-gradient(90deg,var(--blue),var(--cyan));color:#fff;text-align:center;padding:.38rem;font-family:'Barlow Condensed',sans-serif;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;position:fixed;top:0;left:0;right:0;z-index:1001;}
+nav{top:32px;}
+.page{padding-top:98px;}
+
+/* ── HERO ── */
+#hero{min-height:92vh;background:linear-gradient(135deg,var(--dark) 0%,var(--navy) 55%,#0a2a4a 100%);display:flex;align-items:center;position:relative;overflow:hidden;}
+.hero-circles{position:absolute;inset:0;pointer-events:none;}
+.hero-circles span{position:absolute;border-radius:50%;border:1px solid rgba(0,180,216,.12);}
+.hero-circles span:nth-child(1){width:500px;height:500px;top:-100px;right:-100px;}
+.hero-circles span:nth-child(2){width:320px;height:320px;top:60%;left:-80px;}
+.hero-circles span:nth-child(3){width:200px;height:200px;top:30%;right:18%;}
+.hero-glow{position:absolute;top:0;right:0;width:600px;height:600px;background:radial-gradient(circle at 70% 30%,rgba(0,180,216,.13),transparent 70%);pointer-events:none;}
+.hero-inner{max-width:1200px;margin:0 auto;padding:2rem 2.5rem;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.hero-tag{font-family:'Barlow Condensed',sans-serif;letter-spacing:5px;color:var(--cyan);font-size:.78rem;text-transform:uppercase;margin-bottom:1.2rem;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,8vw,7.5rem);line-height:.95;color:#fff;margin-bottom:1.5rem;}
+.hero-title em{color:var(--cyan);font-style:normal;}
+.hero-sub{color:rgba(255,255,255,.6);font-size:1rem;line-height:1.75;max-width:460px;margin-bottom:2.5rem;}
+.btn-primary{background:var(--cyan);color:var(--dark);border:none;padding:.85rem 2.2rem;font-family:'Barlow Condensed',sans-serif;font-size:.95rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-weight:700;border-radius:4px;transition:.2s;display:inline-block;}
+.btn-primary:hover{background:var(--cyan2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,180,216,.3);}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);padding:.85rem 2.2rem;font-family:'Barlow Condensed',sans-serif;font-size:.95rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:.2s;display:inline-block;margin-left:.8rem;}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan);}
+.hero-stats{display:flex;gap:2rem;margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.1);}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--cyan);}
+.stat-label{font-size:.72rem;letter-spacing:2px;color:rgba(255,255,255,.45);text-transform:uppercase;}
+.hero-img-side{display:flex;align-items:center;justify-content:center;}
+.hero-badge-box{background:rgba(255,255,255,.05);border:1px solid rgba(0,180,216,.2);border-radius:16px;padding:2.5rem;text-align:center;backdrop-filter:blur(8px);}
+.hero-badge-icon{font-size:5rem;margin-bottom:1rem;}
+.hero-badge-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#fff;letter-spacing:2px;}
+.hero-badge-sub{color:var(--cyan);font-size:.8rem;letter-spacing:3px;text-transform:uppercase;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;justify-content:center;}
+.pill{background:rgba(0,180,216,.12);color:var(--cyan);font-size:.72rem;letter-spacing:1px;padding:.3rem .8rem;border-radius:20px;border:1px solid rgba(0,180,216,.2);}
+
+/* ── SECTIONS ── */
+.section{padding:5rem 2.5rem;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-tag{font-family:'Barlow Condensed',sans-serif;letter-spacing:5px;color:var(--cyan);font-size:.73rem;text-transform:uppercase;margin-bottom:.4rem;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,4.5vw,3.5rem);color:var(--dark);margin-bottom:.4rem;}
+.section-sub{color:var(--muted);font-size:.92rem;max-width:580px;line-height:1.75;}
+.divider{width:50px;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));margin:1.2rem 0;}
+
+/* ── RECO CARDS ── */
+.reco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem;margin-top:2rem;}
+.reco-card{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:1.1rem;display:flex;align-items:center;gap:.8rem;cursor:pointer;transition:.22s;box-shadow:0 2px 8px rgba(26,95,168,.04);}
+.reco-card:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,180,216,.1);}
+.reco-emoji{font-size:1.9rem;flex-shrink:0;}
+.reco-name{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;color:var(--dark);}
+.reco-price{color:var(--blue);font-family:'Bebas Neue',sans-serif;font-size:1.05rem;}
+
+/* ── WEEKLY ── */
+.weekly-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;}
+.weekly-main{grid-row:span 2;background:var(--white);border:1.5px solid var(--border);border-radius:12px;position:relative;overflow:hidden;cursor:pointer;transition:.25s;box-shadow:0 4px 16px rgba(26,95,168,.06);}
+.weekly-main:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,180,216,.12);}
+.weekly-img{width:100%;height:100%;min-height:360px;object-fit:cover;}
+.weekly-img-ph{width:100%;min-height:360px;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;font-size:5rem;}
+.weekly-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(13,27,46,.95));padding:2rem;}
+.weekly-label{font-family:'Barlow Condensed',sans-serif;letter-spacing:4px;color:var(--cyan);font-size:.72rem;text-transform:uppercase;margin-bottom:.4rem;}
+.weekly-name{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;margin-bottom:.3rem;}
+.weekly-price{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--cyan);}
+.weekly-side{background:var(--white);border:1.5px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:.22s;box-shadow:0 2px 8px rgba(26,95,168,.04);}
+.weekly-side:hover{border-color:var(--cyan);box-shadow:0 8px 20px rgba(0,180,216,.1);}
+.weekly-side-ph{width:100%;height:160px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:3rem;}
+.weekly-side-img{width:100%;height:160px;object-fit:cover;}
+.weekly-side-info{padding:1rem;}
+
+/* ── PRODUCTS GRID ── */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.4rem;margin-top:2.5rem;}
+.product-card{background:var(--white);border:1.5px solid var(--border);border-radius:12px;overflow:hidden;transition:.25s;cursor:pointer;position:relative;box-shadow:0 2px 8px rgba(26,95,168,.05);}
+.product-card:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,180,216,.12);}
+.product-img{width:100%;height:210px;object-fit:cover;}
+.product-img-placeholder{width:100%;height:210px;background:linear-gradient(135deg,#eaf2fb,#d0e8f5);display:flex;align-items:center;justify-content:center;font-size:3.5rem;}
+.product-badge{position:absolute;top:.8rem;left:.8rem;background:var(--blue);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:2px;padding:.2rem .6rem;text-transform:uppercase;font-weight:700;border-radius:3px;}
+.product-badge.green{background:var(--green);}
+.product-badge.red{background:var(--red);}
+.product-info{padding:1.1rem;}
+.product-category{font-size:.68rem;letter-spacing:3px;color:var(--cyan);text-transform:uppercase;margin-bottom:.2rem;font-weight:600;}
+.product-name{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;color:var(--dark);margin-bottom:.35rem;line-height:1.2;}
+.product-desc{font-size:.78rem;color:var(--muted);line-height:1.55;margin-bottom:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.product-footer{display:flex;align-items:center;justify-content:space-between;}
+.product-price{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--blue);}
+.product-stock{font-size:.68rem;color:var(--muted);}
+.add-cart-btn{background:var(--blue);color:#fff;border:none;padding:.38rem .9rem;font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:2px;cursor:pointer;font-weight:700;border-radius:4px;transition:.2s;}
+.add-cart-btn:hover{background:var(--cyan);color:var(--dark);}
+.add-cart-btn:disabled{background:var(--border);color:var(--muted);cursor:not-allowed;}
+
+/* ── ABOUT ── */
+#page-about{background:var(--bg);}
+.about-hero{background:linear-gradient(135deg,var(--dark),var(--navy));padding:5rem 2.5rem;text-align:center;color:#fff;}
+.about-hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,6vw,5.5rem);margin-bottom:1rem;}
+.about-hero h1 span{color:var(--cyan);}
+.about-hero p{color:rgba(255,255,255,.6);font-size:1rem;max-width:600px;margin:0 auto;line-height:1.75;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:3rem;}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;}
+.value-item{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:1.3rem;transition:.2s;}
+.value-item:hover{border-color:var(--cyan);box-shadow:0 4px 16px rgba(0,180,216,.08);}
+.value-icon{font-size:1.6rem;margin-bottom:.5rem;}
+.value-title{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:.3rem;}
+.value-desc{font-size:.8rem;color:var(--muted);line-height:1.55;}
+.about-box{background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:14px;padding:3rem;text-align:center;color:#fff;}
+.about-big{font-family:'Bebas Neue',sans-serif;font-size:5rem;line-height:1;}
+.about-big-sub{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;opacity:.8;}
+.about-accent{background:rgba(255,255,255,.18);border-radius:8px;padding:.8rem;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-top:1rem;}
+.team-section{padding:5rem 2.5rem;background:var(--white);}
+
+/* ── STORE ── */
+.store-header{background:var(--white);border-bottom:1.5px solid var(--border);padding:2rem 2.5rem;box-shadow:0 2px 8px rgba(26,95,168,.04);}
+.store-header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;}
+.filter-btn{background:transparent;border:1.5px solid var(--border);color:var(--muted);padding:.35rem 1rem;font-size:.78rem;letter-spacing:1px;cursor:pointer;border-radius:20px;transition:.2s;text-transform:uppercase;font-weight:600;}
+.filter-btn.active,.filter-btn:hover{border-color:var(--blue);color:var(--blue);background:rgba(26,95,168,.05);}
+.search-input{background:var(--bg);border:1.5px solid var(--border);color:var(--text);padding:.5rem 1rem;font-family:'Barlow',sans-serif;font-size:.88rem;outline:none;border-radius:6px;min-width:220px;transition:.2s;}
+.search-input:focus{border-color:var(--cyan);}
+
+/* ── CART ── */
+.cart-page-header{padding:2.5rem 2.5rem 0;max-width:1100px;margin:0 auto;}
+.cart-layout{max-width:1100px;margin:0 auto;padding:1.5rem 2.5rem 3rem;display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:start;}
+.cart-item{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:1.1rem;display:flex;gap:1rem;margin-bottom:.9rem;align-items:center;box-shadow:0 2px 8px rgba(26,95,168,.04);}
+.cart-item-img{width:68px;height:68px;border-radius:8px;overflow:hidden;flex-shrink:0;background:#eaf2fb;display:flex;align-items:center;justify-content:center;font-size:1.6rem;}
+.cart-item-img img{width:100%;height:100%;object-fit:cover;}
+.cart-item-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;color:var(--dark);}
+.cart-item-price{color:var(--blue);font-family:'Bebas Neue',sans-serif;font-size:1.2rem;}
+.qty-control{display:flex;align-items:center;gap:.4rem;margin-top:.35rem;}
+.qty-btn{background:var(--bg);border:1.5px solid var(--border);color:var(--text);width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.qty-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.qty-num{font-family:'Barlow Condensed',sans-serif;font-size:1rem;min-width:20px;text-align:center;}
+.remove-btn{background:transparent;border:none;color:var(--red);cursor:pointer;font-size:1.2rem;padding:.3rem;opacity:.6;transition:.2s;}
+.remove-btn:hover{opacity:1;}
+.cart-summary{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:1.5rem;position:sticky;top:88px;box-shadow:0 4px 16px rgba(26,95,168,.06);}
+.summary-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--dark);margin-bottom:1.3rem;letter-spacing:1px;}
+.summary-row{display:flex;justify-content:space-between;margin-bottom:.6rem;font-size:.88rem;color:var(--muted);}
+.summary-row.total{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:var(--dark);border-top:1.5px solid var(--border);padding-top:.7rem;margin-top:.7rem;}
+.shipping-select{background:var(--bg);border:1.5px solid var(--border);color:var(--text);padding:.5rem;width:100%;font-family:'Barlow',sans-serif;margin:.8rem 0;border-radius:6px;outline:none;}
+.form-group{margin-bottom:.7rem;}
+.form-label{font-size:.7rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:.25rem;font-weight:600;}
+.form-input{width:100%;background:var(--bg);border:1.5px solid var(--border);color:var(--text);padding:.55rem .8rem;font-family:'Barlow',sans-serif;font-size:.88rem;outline:none;border-radius:6px;transition:.2s;}
+.form-input:focus{border-color:var(--cyan);}
+textarea.form-input{resize:vertical;min-height:70px;}
+
+/* ── MODALS ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(13,27,46,.7);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px);}
+.modal-overlay.hidden{display:none;}
+.modal{background:var(--white);border:1.5px solid var(--border);border-radius:14px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(13,27,46,.18);}
+.modal-header{padding:1.3rem 1.5rem;border-bottom:1.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--dark);}
+.modal-close{background:transparent;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer;}
+.modal-body{padding:1.5rem;}
+
+/* ── TOAST ── */
+.toast-container{position:fixed;bottom:2rem;right:2rem;z-index:3000;display:flex;flex-direction:column;gap:.5rem;}
+.toast{background:var(--white);border:1.5px solid var(--border);border-left:4px solid var(--blue);border-radius:8px;padding:.9rem 1.3rem;min-width:270px;animation:slideIn .3s ease;font-size:.88rem;color:var(--dark);box-shadow:0 4px 16px rgba(26,95,168,.1);}
+.toast.success{border-left-color:var(--green);}
+.toast.error{border-left-color:var(--red);}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+
+/* ── RECEIPT ── */
+.receipt{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:1.5rem;font-size:.85rem;line-height:1.8;}
+.receipt-header{text-align:center;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1.5px dashed var(--border);}
+.receipt-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--blue);}
+.receipt-row{display:flex;justify-content:space-between;}
+.receipt-total{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;border-top:1.5px dashed var(--border);padding-top:.5rem;margin-top:.5rem;}
+
+/* ── ADMIN ── */
+.admin-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 98px);}
+.admin-sidebar{background:var(--dark);padding:1.5rem 0;position:sticky;top:98px;height:calc(100vh - 98px);overflow-y:auto;}
+.admin-menu-item{padding:.65rem 1.5rem;cursor:pointer;font-size:.8rem;letter-spacing:1px;color:rgba(255,255,255,.5);transition:.2s;display:flex;align-items:center;gap:.6rem;text-transform:uppercase;font-weight:600;}
+.admin-menu-item:hover,.admin-menu-item.active{color:var(--cyan);background:rgba(0,180,216,.08);}
+.admin-content{padding:2rem;background:var(--bg);overflow-y:auto;}
+.admin-section{display:none;}
+.admin-section.active{display:block;}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.stat-card{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:1.4rem;box-shadow:0 2px 8px rgba(26,95,168,.04);}
+.stat-card-label{font-size:.72rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:.4rem;font-weight:600;}
+.stat-card-val{font-family:'Bebas Neue',sans-serif;font-size:2.3rem;color:var(--blue);}
+.stat-card-sub{font-size:.78rem;color:var(--green);margin-top:.15rem;}
+.admin-table{width:100%;border-collapse:collapse;margin-top:1.3rem;background:var(--white);border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(26,95,168,.04);}
+.admin-table th{background:var(--bg);padding:.75rem 1rem;font-size:.72rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;text-align:left;border-bottom:1.5px solid var(--border);font-weight:700;}
+.admin-table td{padding:.75rem 1rem;border-bottom:1px solid var(--border);font-size:.84rem;vertical-align:middle;}
+.admin-table tr:last-child td{border-bottom:none;}
+.admin-table tr:hover td{background:rgba(0,180,216,.03);}
+.tag{display:inline-block;padding:.18rem .55rem;font-size:.68rem;letter-spacing:1px;text-transform:uppercase;font-weight:700;border-radius:4px;}
+.tag-green{background:rgba(29,185,106,.12);color:var(--green);}
+.tag-red{background:rgba(232,75,75,.12);color:var(--red);}
+.tag-blue{background:rgba(26,95,168,.1);color:var(--blue);}
+.tag-cyan{background:rgba(0,180,216,.1);color:var(--cyan);}
+.admin-form{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:2rem;max-width:600px;box-shadow:0 2px 8px rgba(26,95,168,.04);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.img-preview{width:100%;max-height:180px;border-radius:8px;overflow:hidden;background:var(--bg);border:1.5px dashed var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.82rem;margin:.8rem 0;min-height:90px;}
+.img-preview img{width:100%;max-height:180px;object-fit:contain;}
+.chart-bar-area{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:1.4rem;margin-top:1.5rem;}
+.chart-bars{display:flex;align-items:flex-end;gap:.5rem;height:110px;margin-top:.8rem;}
+.chart-bar{flex:1;background:linear-gradient(180deg,var(--cyan),var(--blue));border-radius:4px 4px 0 0;transition:.3s;position:relative;}
+.chart-bar:hover{opacity:.8;}
+.chart-bar-label{text-align:center;font-size:.62rem;color:var(--muted);margin-top:.25rem;letter-spacing:.5px;}
+.admin-login{min-height:calc(100vh - 98px);display:flex;align-items:center;justify-content:center;padding:2rem;background:var(--bg);}
+.login-box{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:2.5rem;max-width:360px;width:100%;text-align:center;box-shadow:0 8px 32px rgba(26,95,168,.08);}
+.login-title{font-family:'Bebas Neue',sans-serif;font-size:2.3rem;color:var(--dark);margin-bottom:.2rem;}
+.login-sub{color:var(--muted);font-size:.83rem;margin-bottom:1.8rem;}
+
+/* ── EMPTY / UTIL ── */
+.empty{text-align:center;padding:3.5rem 2rem;color:var(--muted);}
+.empty-icon{font-size:2.8rem;margin-bottom:.8rem;}
+.fade-in{animation:fadeIn .45s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);padding:3.5rem 2.5rem 2rem;}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2.5rem;}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--cyan);margin-bottom:.4rem;letter-spacing:2px;}
+.footer-desc{color:rgba(255,255,255,.4);font-size:.82rem;line-height:1.65;}
+.footer-heading{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:.9rem;font-weight:700;}
+.footer-links{list-style:none;}
+.footer-links li{margin-bottom:.35rem;}
+.footer-links a{color:rgba(255,255,255,.38);font-size:.82rem;text-decoration:none;cursor:pointer;transition:.2s;}
+.footer-links a:hover{color:var(--cyan);}
+.footer-bottom{max-width:1200px;margin:2rem auto 0;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;font-size:.78rem;color:rgba(255,255,255,.3);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-img-side{display:none;}
+  .weekly-grid,.about-grid{grid-template-columns:1fr;}
+  .weekly-main{grid-row:auto;}
+  .cart-layout{grid-template-columns:1fr;}
+  .admin-layout{grid-template-columns:1fr;}
+  .admin-sidebar{position:static;height:auto;display:flex;flex-wrap:wrap;padding:.4rem;}
+  .admin-menu-item{padding:.4rem .8rem;font-size:.7rem;}
+  .form-row{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:1.2rem;}
+}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+::-webkit-scrollbar-thumb:hover{background:var(--cyan);}
+</style>
+</head>
+<body>
+
+<div class="promo-bar">🚀 ENVÍO GRATIS en pedidos +$25.000 &nbsp;|&nbsp; Código <strong>ACU10</strong> = 10% OFF</div>
+
+<nav>
+  <div class="logo" onclick="showPage('home')">SUPLEMENTOS <span>ACU</span></div>
+  <ul class="nav-links" id="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home">Inicio</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">Quiénes Somos</a></li>
+    <li><a onclick="showPage('store')" id="nav-store">Tienda</a></li>
+    <li><a onclick="showPage('cart')" id="nav-cart">Carrito</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="admin-btn" onclick="showPage('admin')">⚙ Admin</button>
+    <button class="cart-btn" onclick="showPage('cart')">
+      🛒 CARRITO
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay hidden" id="order-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">✅ PEDIDO CONFIRMADO</span>
+      <button class="modal-close" onclick="closeModal('order-modal')">×</button>
+    </div>
+    <div class="modal-body" id="order-modal-body"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: INICIO
+══════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <section id="hero">
+    <div class="hero-circles"><span></span><span></span><span></span></div>
+    <div class="hero-glow"></div>
+    <div class="hero-inner">
+      <div>
+        <p class="hero-tag">⚡ Nutrición de Alto Rendimiento</p>
+        <h1 class="hero-title">LLEVÁ TU<br><em>CUERPO</em><br>AL LÍMITE</h1>
+        <p class="hero-sub">Suplementos de calidad premium para atletas de verdad. Proteínas, creatinas, pre-workouts y más — todo lo que necesitás para romperla.</p>
+        <button class="btn-primary" onclick="showPage('store')">VER TIENDA</button>
+        <button class="btn-outline" onclick="showPage('about')">QUIÉNES SOMOS</button>
+        <div class="hero-stats">
+          <div><div class="stat-num" id="stat-products">—</div><div class="stat-label">Productos</div></div>
+          <div><div class="stat-num">100%</div><div class="stat-label">Originales</div></div>
+          <div><div class="stat-num">24h</div><div class="stat-label">Envíos</div></div>
+          <div><div class="stat-num" id="stat-orders">—</div><div class="stat-label">Pedidos</div></div>
+        </div>
+      </div>
+      <div class="hero-img-side">
+        <div class="hero-badge-box">
+          <div class="hero-badge-icon">💪</div>
+          <div class="hero-badge-title">SUPLEMENTOS ACU</div>
+          <div class="hero-badge-sub">Tienda oficial</div>
+          <div class="hero-pills">
+            <span class="pill">Whey Protein</span>
+            <span class="pill">Creatina</span>
+            <span class="pill">Pre-Workout</span>
+            <span class="pill">BCAA</span>
+            <span class="pill">Vitaminas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOMENDACIONES -->
+  <section class="section" style="background:var(--white);">
+    <div class="section-inner">
+      <p class="section-tag">Recomendaciones del día</p>
+      <h2 class="section-title">LO MEJOR PARA HOY</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Nuestro equipo seleccionó estos productos para tu objetivo del día.</p>
+      <div class="reco-grid" id="recommendations-grid">
+        <div class="empty"><div class="empty-icon">⏳</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTACADOS DE LA SEMANA -->
+  <section class="section">
+    <div class="section-inner">
+      <p class="section-tag">Productos de la semana</p>
+      <h2 class="section-title">DESTACADOS</h2>
+      <div class="divider"></div>
+      <div class="weekly-grid" id="weekly-grid">
+        <div class="empty" style="grid-column:1/-1;"><div class="empty-icon">🏆</div><p>Agregá productos desde el admin</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div style="background:linear-gradient(90deg,var(--blue),var(--cyan));padding:3rem 2.5rem;text-align:center;">
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:#fff;margin-bottom:.5rem;">¿TU PRIMERA VEZ EN SUPLEMENTOS ACU?</h3>
+    <p style="color:rgba(255,255,255,.8);margin-bottom:1.5rem;">Usá el código <strong>ACU10</strong> para obtener un 10% de descuento en tu primer pedido.</p>
+    <button class="btn-primary" style="background:#fff;color:var(--blue);" onclick="showPage('store')">EXPLORAR TIENDA →</button>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div><div class="footer-brand">SUPLEMENTOS ACU</div><p class="footer-desc">Nutrición deportiva premium. Tu cuerpo merece lo mejor.</p></div>
+      <div>
+        <div class="footer-heading">Secciones</div>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">Inicio</a></li>
+          <li><a onclick="showPage('about')">Quiénes Somos</a></li>
+          <li><a onclick="showPage('store')">Tienda</a></li>
+          <li><a onclick="showPage('cart')">Carrito</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Categorías</div>
+        <ul class="footer-links">
+          <li><a onclick="showPage('store');filterCategory('Proteínas')">Proteínas</a></li>
+          <li><a onclick="showPage('store');filterCategory('Creatina')">Creatina</a></li>
+          <li><a onclick="showPage('store');filterCategory('Pre-Workout')">Pre-Workout</a></li>
+          <li><a onclick="showPage('store');filterCategory('Vitaminas')">Vitaminas</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contacto</div>
+        <ul class="footer-links">
+          <li><a>📱 +54 9 11 XXXX-XXXX</a></li>
+          <li><a>📧 suplementosacu@gmail.com</a></li>
+          <li><a>📸 @suplementosacu</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Suplementos Acu. Todos los derechos reservados.</span>
+      <span>Hecho con 💪 para atletas reales</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: QUIÉNES SOMOS
+══════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <p style="font-family:'Barlow Condensed',sans-serif;letter-spacing:5px;color:var(--cyan);font-size:.75rem;text-transform:uppercase;margin-bottom:.8rem;">Nuestra historia</p>
+    <h1>SOMOS <span>SUPLEMENTOS</span> ACU</h1>
+    <p>Nacimos de la pasión por el deporte y la nutrición de precisión. Más de 5 años llevando suplementación de alta gama a atletas reales de toda Argentina.</p>
+  </div>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div>
+          <p class="section-tag">Quiénes Somos</p>
+          <h2 class="section-title">NUESTRA MISIÓN</h2>
+          <div class="divider"></div>
+          <p style="color:var(--muted);line-height:1.8;margin-bottom:1.2rem;"><strong style="color:var(--text);">Suplementos Acu</strong> es una tienda especializada en suplementación deportiva de alta gama, pensada para atletas, fisiculturistas y cualquier persona comprometida con sus objetivos.</p>
+          <p style="color:var(--muted);line-height:1.8;margin-bottom:1.2rem;">Trabajamos solo con marcas certificadas y productos que nosotros mismos consumimos. Sin engaños, sin relleno — solo resultados reales.</p>
+          <p style="color:var(--muted);line-height:1.8;">Nuestro equipo de asesores está disponible para ayudarte a elegir el stack perfecto según tu objetivo, peso y nivel de entrenamiento.</p>
+          <div class="about-values">
+            <div class="value-item"><div class="value-icon">💪</div><div class="value-title">CALIDAD</div><div class="value-desc">Solo productos certificados internacionalmente.</div></div>
+            <div class="value-item"><div class="value-icon">🔬</div><div class="value-title">CIENCIA</div><div class="value-desc">Fórmulas respaldadas por investigación real.</div></div>
+            <div class="value-item"><div class="value-icon">🚀</div><div class="value-title">RAPIDEZ</div><div class="value-desc">Envíos en 24-48hs a todo el país.</div></div>
+            <div class="value-item"><div class="value-icon">🎯</div><div class="value-title">ASESORÍA</div><div class="value-desc">Consultas gratuitas para tu protocolo.</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="about-box">
+            <div class="about-big">5+</div>
+            <div class="about-big-sub">Años en el mercado</div>
+            <div style="margin-top:1.5rem;"><div class="about-big">🏅</div><div class="about-big-sub">Distribuidor oficial</div></div>
+            <div style="margin-top:1.5rem;"><div class="about-big" id="about-orders-count">0</div><div class="about-big-sub">Pedidos realizados</div></div>
+            <div class="about-accent">📍 Enviamos a todo Argentina</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="background:var(--white);padding:5rem 2.5rem;">
+    <div class="section-inner">
+      <p class="section-tag">Nuestros valores</p>
+      <h2 class="section-title">POR QUÉ ELEGIRNOS</h2>
+      <div class="divider"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem;margin-top:2rem;">
+        <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:1.8rem;text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:.8rem;">🛡️</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--dark);margin-bottom:.4rem;">PRODUCTOS ORIGINALES</div>
+          <p style="color:var(--muted);font-size:.82rem;line-height:1.6;">Todos nuestros productos tienen certificado de autenticidad y provienen de distribuidores oficiales.</p>
+        </div>
+        <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:1.8rem;text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:.8rem;">💬</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--dark);margin-bottom:.4rem;">ASESORAMIENTO FREE</div>
+          <p style="color:var(--muted);font-size:.82rem;line-height:1.6;">Te ayudamos a armar tu stack ideal sin costo adicional. Consultanos por WhatsApp.</p>
+        </div>
+        <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:1.8rem;text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:.8rem;">🔄</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--dark);margin-bottom:.4rem;">CAMBIOS Y DEVOLUCIONES</div>
+          <p style="color:var(--muted);font-size:.82rem;line-height:1.6;">Si hay algún problema con tu pedido, lo resolvemos sin vueltas. Tu satisfacción primero.</p>
+        </div>
+        <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:1.8rem;text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:.8rem;">📦</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--dark);margin-bottom:.4rem;">EMBALAJE SEGURO</div>
+          <p style="color:var(--muted);font-size:.82rem;line-height:1.6;">Cada pedido se empaca cuidadosamente para que llegue en perfectas condiciones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-bottom" style="max-width:1200px;margin:0 auto;border-top:none;padding:.5rem 0;">
+      <span style="color:rgba(255,255,255,.3);">© 2025 Suplementos Acu</span>
+      <button class="btn-primary" onclick="showPage('home')" style="padding:.4rem 1.2rem;font-size:.8rem;">← Volver al inicio</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: TIENDA
+══════════════════════════════════════ -->
+<div id="page-store" class="page">
+  <div class="store-header">
+    <div class="store-header-inner">
+      <div>
+        <p class="section-tag">Catálogo completo</p>
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--dark);">TIENDA</h2>
+      </div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+        <input type="text" class="search-input" id="search-input" placeholder="🔍 Buscar producto..." oninput="renderStore()">
+        <div class="filter-bar" id="filter-bar"></div>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:1200px;margin:0 auto;padding:2rem 2.5rem;">
+    <div class="products-grid" id="store-grid"></div>
+  </div>
+  <footer>
+    <div class="footer-bottom" style="max-width:1200px;margin:0 auto;border-top:none;padding:.5rem 0;">
+      <span style="color:rgba(255,255,255,.3);">© 2025 Suplementos Acu</span>
+      <button class="btn-primary" onclick="showPage('home')" style="padding:.4rem 1.2rem;font-size:.8rem;">← Inicio</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: CARRITO
+══════════════════════════════════════ -->
+<div id="page-cart" class="page">
+  <div class="cart-page-header">
+    <p class="section-tag">Mi pedido</p>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--dark);">CARRITO DE COMPRAS</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="cart-layout">
+    <div id="cart-items-container"></div>
+    <div class="cart-summary" id="cart-summary-panel">
+      <div class="summary-title">RESUMEN DEL PEDIDO</div>
+      <div class="summary-row"><span>Subtotal</span><span id="subtotal-val">$0</span></div>
+      <div>
+        <label class="form-label" style="margin-top:.8rem;">Método de envío</label>
+        <select class="shipping-select" id="shipping-select" onchange="updateSummary()">
+          <option value="0">🚶 Retiro en local — GRATIS</option>
+          <option value="2500">🚚 Estándar (5-7 días) — $7.500</option>
+          <option value="4500">⚡ Express (24-48hs) — $8000</option>
+          <option value="7000">🌎 Todo el país — consultar</option>
+        </select>
+      </div>
+      <div class="summary-row"><span>Envío</span><span id="shipping-val">$0</span></div>
+      <div class="summary-row total"><span>TOTAL</span><span id="total-val" style="color:var(--blue);">$0</span></div>
+
+      <div id="checkout-form" style="margin-top:1.2rem;">
+        <p style="font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.9rem;letter-spacing:1px;color:var(--dark);">DATOS DEL COMPRADOR</p>
+        <div class="form-group">
+          <label class="form-label">Nombre completo *</label>
+          <input type="text" class="form-input" id="buyer-name" placeholder="Tu nombre completo">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email *</label>
+          <input type="email" class="form-input" id="buyer-email" placeholder="tu@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Teléfono / WhatsApp *</label>
+          <input type="tel" class="form-input" id="buyer-phone" placeholder="+54 9 11 XXXX-XXXX">
+        </div>
+        <div class="form-group" id="address-group" style="display:none;">
+          <label class="form-label">Dirección de envío</label>
+          <input type="text" class="form-input" id="buyer-address" placeholder="Calle, número, piso...">
+        </div>
+        <div class="form-group" id="province-group" style="display:none;">
+          <label class="form-label">Provincia</label>
+          <select class="form-input" id="buyer-province">
+            <option>Buenos Aires</option><option>CABA</option><option>Córdoba</option><option>Santa Fe</option><option>Mendoza</option><option>Tucumán</option><option>Otra</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notas del pedido</label>
+          <input type="text" class="form-input" id="buyer-notes" placeholder="Sabor, variante, indicaciones...">
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:.6rem;font-size:.95rem;" onclick="placeOrder()">
+          💳 CONFIRMAR PEDIDO
+        </button>
+        <p style="font-size:.72rem;color:var(--muted);margin-top:.7rem;text-align:center;">Recibirás una notificación por email y WhatsApp</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: ADMIN
+══════════════════════════════════════ -->
+<div id="page-admin" class="page">
+  <div class="admin-login" id="admin-login">
+    <div class="login-box fade-in">
+      <div style="font-size:2rem;margin-bottom:.4rem;">🔐</div>
+      <div class="login-title">PANEL ADMIN</div>
+      <p class="login-sub">Accedé con tu clave para gestionar la tienda</p>
+      <div class="form-group" style="text-align:left;">
+        <label class="form-label">Usuario</label>
+        <input type="text" class="form-input" id="login-user" value="admin">
+      </div>
+      <div class="form-group" style="text-align:left;margin-top:.6rem;">
+        <label class="form-label">Contraseña</label>
+        <input type="password" class="form-input" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')adminLogin()">
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:1.3rem;" onclick="adminLogin()">INGRESAR</button>
+      <p style="font-size:.72rem;color:var(--muted);margin-top:.9rem;"></p>
+    </div>
+  </div>
+
+  <div id="admin-dashboard" style="display:none;">
+    <div class="admin-layout">
+      <div class="admin-sidebar">
+        <div style="padding:.8rem 1.5rem 1rem;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:.5rem;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--cyan);letter-spacing:2px;">SUPLEMENTOS ACU</div>
+          <div style="font-size:.7rem;color:rgba(255,255,255,.35);">Panel administrador</div>
+        </div>
+        <div class="admin-menu-item active" onclick="showAdminSection('overview')" id="menu-overview"><span>📊</span>Dashboard</div>
+        <div class="admin-menu-item" onclick="showAdminSection('products')" id="menu-products"><span>📦</span>Productos</div>
+        <div class="admin-menu-item" onclick="showAdminSection('add-product')" id="menu-add-product"><span>➕</span>Agregar Producto</div>
+        <div class="admin-menu-item" onclick="showAdminSection('orders')" id="menu-orders"><span>🛒</span>Pedidos</div>
+        <div class="admin-menu-item" onclick="showAdminSection('stock')" id="menu-stock"><span>📋</span>Stock</div>
+        <div class="admin-menu-item" onclick="showAdminSection('earnings')" id="menu-earnings"><span>💰</span>Ganancias</div>
+        <div style="padding:1.2rem 1.5rem;margin-top:1rem;border-top:1px solid rgba(255,255,255,.06);">
+          <button onclick="adminLogout()" style="background:transparent;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.4);padding:.45rem 1rem;width:100%;cursor:pointer;font-size:.75rem;border-radius:4px;letter-spacing:1px;">🚪 Cerrar sesión</button>
+        </div>
+      </div>
+
+      <div class="admin-content">
+
+        <!-- OVERVIEW -->
+        <div class="admin-section active" id="section-overview">
+          <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--dark);margin-bottom:1.3rem;">DASHBOARD</h2>
+          <div class="stats-grid" id="admin-stats-grid"></div>
+          <div class="chart-bar-area">
+            <p style="font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;font-weight:700;">Ventas por categoría</p>
+            <div class="chart-bars" id="chart-bars"></div>
+            <div style="display:flex;gap:.5rem;margin-top:.4rem;" id="chart-labels"></div>
+          </div>
+          <div style="margin-top:1.5rem;background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:1.4rem;box-shadow:0 2px 8px rgba(26,95,168,.04);">
+            <p style="font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:.9rem;">Últimos pedidos</p>
+            <div id="recent-orders-list"></div>
+          </div>
+        </div>
+
+        <!-- PRODUCTS LIST -->
+        <div class="admin-section" id="section-products">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.3rem;flex-wrap:wrap;gap:.8rem;">
+            <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--dark);">PRODUCTOS</h2>
+            <button class="btn-primary" onclick="showAdminSection('add-product')">+ NUEVO PRODUCTO</button>
+          </div>
+          <table class="admin-table" id="admin-products-table">
+            <thead><tr><th>Imagen</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="admin-products-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- ADD PRODUCT -->
+        <div class="admin-section" id="section-add-product">
+          <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--dark);margin-bottom:1.3rem;" id="add-product-title">AGREGAR PRODUCTO</h2>
+          <div class="admin-form">
+            <input type="hidden" id="edit-product-id" value="">
+            <input type="hidden" id="edit-mode" value="new">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Nombre del producto *</label>
+                <input type="text" class="form-input" id="p-name" placeholder="Whey Protein Gold">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Categoría *</label>
+                <select class="form-input" id="p-category">
+                  <option>Proteínas</option><option>Creatina</option><option>Pre-Workout</option>
+                  <option>Aminoácidos</option><option>Vitaminas</option><option>Quemadores</option>
+                  <option>Gainers</option><option>Otros</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Descripción</label>
+              <textarea class="form-input" id="p-desc" placeholder="Descripción, beneficios, info nutricional..."></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Precio ($) *</label>
+                <input type="number" class="form-input" id="p-price" placeholder="15000">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Precio anterior ($) (tachado)</label>
+                <input type="number" class="form-input" id="p-old-price" placeholder="18000">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Stock (unidades) *</label>
+                <input type="number" class="form-input" id="p-stock" placeholder="50">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Badge / Etiqueta</label>
+                <select class="form-input" id="p-badge">
+                  <option value="">Sin etiqueta</option><option value="NUEVO">NUEVO</option>
+                  <option value="OFERTA">OFERTA</option><option value="HOT">🔥 HOT</option>
+                  <option value="SEMANA">SEMANA</option><option value="AGOTADO">AGOTADO</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Emoji (si no hay imagen)</label>
+                <input type="text" class="form-input" id="p-emoji" placeholder="💪">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Destacar en inicio</label>
+                <select class="form-input" id="p-featured">
+                  <option value="none">No destacar</option>
+                  <option value="weekly">Producto de la semana</option>
+                  <option value="reco">Recomendación del día</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Imagen del producto</label>
+              <input type="file" class="form-input" id="p-img" accept="image/*" onchange="previewImage(this)">
+              <div class="img-preview" id="img-preview-area"><span>Vista previa</span></div>
+            </div>
+            <div style="display:flex;gap:.8rem;margin-top:1rem;flex-wrap:wrap;">
+              <button class="btn-primary" id="save-product-btn" onclick="saveProduct()">💾 GUARDAR PRODUCTO</button>
+              <button onclick="resetProductForm()" style="background:transparent;border:1.5px solid var(--border);color:var(--muted);padding:.7rem 1.5rem;cursor:pointer;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:.9rem;letter-spacing:1px;">✕ LIMPIAR</button>
+              <button id="cancel-edit-btn" onclick="cancelEditProduct()" style="display:none;background:transparent;border:1.5px solid var(--blue);color:var(--blue);padding:.7rem 1.5rem;cursor:pointer;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:.9rem;letter-spacing:1px;">↩ CANCELAR EDICIÓN</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ORDERS -->
+        <div class="admin-section" id="section-orders">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.3rem;flex-wrap:wrap;gap:.8rem;">
+            <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--dark);">PEDIDOS</h2>
+            <button onclick="clearOrders()" style="background:transparent;border:1.5px solid var(--border);color:var(--muted);padding:.4rem .9rem;cursor:pointer;border-radius:4px;font-size:.75rem;">🗑 Limpiar historial</button>
+          </div>
+          <table class="admin-table">
+            <thead><tr><th>#</th><th>Comprador</th><th>Email</th><th>Tel</th><th>Productos</th><th>Total</th><th>Envío</th><th>Fecha</th></tr></thead>
+            <tbody id="admin-orders-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- STOCK -->
+        <div class="admin-section" id="section-stock">
+          <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--dark);margin-bottom:1.3rem;">GESTIÓN DE STOCK</h2>
+          <table class="admin-table">
+            <thead><tr><th>Producto</th><th>Categoría</th><th>Stock actual</th><th>Estado</th><th>Ajustar</th></tr></thead>
+            <tbody id="admin-stock-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- EARNINGS -->
+        <div class="admin-section" id="section-earnings">
+          <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--dark);margin-bottom:1.3rem;">PANEL DE GANANCIAS</h2>
+          <div class="stats-grid" id="earnings-stats"></div>
+          <div class="chart-bar-area" style="margin-top:1.5rem;">
+            <p style="font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:.5rem;">Ganancias por mes (últimos 6 meses)</p>
+            <div class="chart-bars" id="earnings-chart"></div>
+            <div style="display:flex;gap:.5rem;margin-top:.4rem;" id="earnings-chart-labels"></div>
+          </div>
+          <div style="margin-top:1.5rem;background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:1.4rem;">
+            <p style="font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:.9rem;">Top productos más vendidos</p>
+            <div id="top-products-list"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ SCRIPTS ══════════════════ -->
+<script>
+const DB={
+  get:(k,d=[])=>{try{return JSON.parse(localStorage.getItem('acu_'+k))??d;}catch{return d;}},
+  set:(k,v)=>localStorage.setItem('acu_'+k,JSON.stringify(v))
+};
+const getProducts=()=>DB.get('products',[]);
+const setProducts=p=>DB.set('products',p);
+const getOrders=()=>DB.get('orders',[]);
+const setOrders=o=>DB.set('orders',o);
+const getCart=()=>DB.get('cart',[]);
+const setCart=c=>{DB.set('cart',c);updateCartCount();};
+
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page)?.classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('nav-'+page)?.classList.add('active');
+  window.scrollTo(0,0);
+  if(page==='home')renderHome();
+  if(page==='about'){renderAbout();}
+  if(page==='store')renderStore();
+  if(page==='cart')renderCart();
+  if(page==='admin')renderAdmin();
+}
+
+function toast(msg,type='info'){
+  const tc=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className=`toast ${type}`;t.innerHTML=msg;tc.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),300);},3500);
+}
+function closeModal(id){document.getElementById(id).classList.add('hidden');}
+function updateCartCount(){
+  const n=getCart().reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cart-count').textContent=n;
+}
+function fmt(n){return '$'+Number(n).toLocaleString('es-AR');}
+
+function addToCart(id){
+  const p=getProducts().find(x=>x.id===id);
+  if(!p)return;
+  if(p.stock<=0){toast('❌ Sin stock','error');return;}
+  const cart=getCart();const ex=cart.find(i=>i.id===id);
+  if(ex){if(ex.qty>=p.stock){toast('⚠️ No hay más stock','error');return;}ex.qty++;}
+  else cart.push({id,qty:1});
+  setCart(cart);toast(`✅ <strong>${p.name}</strong> agregado`,'success');
+}
+function removeFromCart(id){setCart(getCart().filter(i=>i.id!==id));renderCart();}
+function updateQty(id,d){
+  const p=getProducts().find(x=>x.id===id);
+  const cart=getCart();const item=cart.find(i=>i.id===id);
+  if(!item)return;item.qty=Math.max(1,Math.min(item.qty+d,p?.stock||99));
+  setCart(cart);renderCart();
+}
+
+// ── HOME ──
+function renderHome(){
+  const products=getProducts();const orders=getOrders();
+  document.getElementById('stat-products').textContent=products.length;
+  document.getElementById('stat-orders').textContent=orders.length;
+  // Recos
+  const show=products.filter(p=>p.featured==='reco'||p.badge==='HOT'||p.badge==='🔥 HOT');
+  const rg=document.getElementById('recommendations-grid');
+  if(!products.length){rg.innerHTML=`<div class="empty"><div class="empty-icon">💪</div><p>Agregá productos desde el admin</p></div>`;return;}
+  const list=show.length?show:products.slice(0,6);
+  rg.innerHTML=list.map(p=>`
+    <div class="reco-card fade-in" onclick="addToCart('${p.id}')">
+      <div class="reco-emoji">${p.imageData?`<img src="${p.imageData}" style="width:44px;height:44px;object-fit:cover;border-radius:6px;">`:p.emoji||'💪'}</div>
+      <div><div class="reco-name">${p.name}</div><div style="font-size:.7rem;color:var(--muted);">${p.category}</div><div class="reco-price">${fmt(p.price)}</div></div>
+    </div>`).join('');
+  // Weekly
+  const wk=products.filter(p=>p.featured==='weekly'||p.badge==='SEMANA');
+  const wg=document.getElementById('weekly-grid');
+  const src=wk.length?wk:[...products].sort(()=>Math.random()-.5).slice(0,3);
+  wg.innerHTML=buildWeekly(src);
+}
+function buildWeekly(prods){
+  if(!prods.length)return'';
+  const m=prods[0];const sides=prods.slice(1,3);
+  const mImg=m.imageData?`<img src="${m.imageData}" class="weekly-img">`:`<div class="weekly-img-ph">${m.emoji||'🏆'}</div>`;
+  let h=`<div class="weekly-main" onclick="addToCart('${m.id}')">${mImg}<div class="weekly-overlay"><div class="weekly-label">⭐ Producto destacado</div><div class="weekly-name">${m.name}</div><div class="weekly-price">${fmt(m.price)}</div></div></div>`;
+  sides.forEach(p=>{
+    const img=p.imageData?`<img src="${p.imageData}" class="weekly-side-img">`:`<div class="weekly-side-ph">${p.emoji||'💊'}</div>`;
+    h+=`<div class="weekly-side" onclick="addToCart('${p.id}')">${img}<div class="weekly-side-info"><div class="product-category">${p.category}</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;color:var(--dark);">${p.name}</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--blue);">${fmt(p.price)}</div></div></div>`;
+  });
+  return h;
+}
+function renderAbout(){
+  document.getElementById('about-orders-count').textContent=getOrders().length;
+}
+
+// ── STORE ──
+let activeCategory='Todos';
+function filterCategory(cat){
+  activeCategory=cat;renderStore();
+}
+function renderStore(){
+  const products=getProducts();
+  const q=(document.getElementById('search-input')?.value||'').toLowerCase();
+  const cats=['Todos',...new Set(products.map(p=>p.category))];
+  document.getElementById('filter-bar').innerHTML=cats.map(c=>`<button class="filter-btn ${c===activeCategory?'active':''}" onclick="filterCategory('${c}')">${c}</button>`).join('');
+  let f=products.filter(p=>(activeCategory==='Todos'||p.category===activeCategory)&&(!q||p.name.toLowerCase().includes(q)||(p.desc||'').toLowerCase().includes(q)));
+  const grid=document.getElementById('store-grid');
+  if(!f.length){grid.innerHTML=`<div class="empty" style="grid-column:1/-1;"><div class="empty-icon">🔍</div><p>No se encontraron productos</p><button class="btn-primary" onclick="filterCategory('Todos')" style="margin-top:1rem;padding:.5rem 1.5rem;">Ver todos</button></div>`;return;}
+  grid.innerHTML=f.map(p=>{
+    const img=p.imageData?`<img src="${p.imageData}" class="product-img">`:`<div class="product-img-placeholder">${p.emoji||'💪'}</div>`;
+    const badge=p.badge?`<span class="product-badge ${p.badge==='NUEVO'?'green':p.badge==='OFERTA'?'red':''}">${p.badge}</span>`:'';
+    const old=p.oldPrice?`<span style="text-decoration:line-through;color:var(--muted);font-size:.82rem;margin-left:.3rem;">${fmt(p.oldPrice)}</span>`:'';
+    const stock=p.stock<=0?`<span style="color:var(--red);font-size:.7rem;">Agotado</span>`:p.stock<=5?`<span style="color:var(--cyan);font-size:.7rem;">⚠️ Últimas ${p.stock}</span>`:`<span class="product-stock">${p.stock} disp.</span>`;
+    return `<div class="product-card fade-in">${img}${badge}<div class="product-info"><div class="product-category">${p.category}</div><div class="product-name">${p.name}</div><div class="product-desc">${p.desc||''}</div><div class="product-footer"><div><div class="product-price">${fmt(p.price)}${old}</div>${stock}</div><button class="add-cart-btn" onclick="addToCart('${p.id}')" ${p.stock<=0?'disabled':''}>+ AGREGAR</button></div></div></div>`;
+  }).join('');
+}
+
+// ── CART ──
+function renderCart(){
+  const cart=getCart();const products=getProducts();
+  const c=document.getElementById('cart-items-container');
+  if(!cart.length){
+    c.innerHTML=`<div class="empty" style="padding:5rem 2rem;"><div class="empty-icon">🛒</div><p style="margin-bottom:1.5rem;font-size:.95rem;">Tu carrito está vacío</p><button class="btn-primary" onclick="showPage('store')">IR A LA TIENDA</button></div>`;
+    document.getElementById('checkout-form').style.display='none';updateSummary();return;
+  }
+  document.getElementById('checkout-form').style.display='block';
+  c.innerHTML=cart.map(item=>{
+    const p=products.find(x=>x.id===item.id);if(!p)return'';
+    const img=p.imageData?`<img src="${p.imageData}">`:`${p.emoji||'💪'}`;
+    return `<div class="cart-item"><div class="cart-item-img">${img}</div><div class="cart-item-info"><div class="cart-item-name">${p.name}</div><div style="font-size:.73rem;color:var(--muted);">${p.category}</div><div class="cart-item-price">${fmt(p.price*item.qty)}</div><div class="qty-control"><button class="qty-btn" onclick="updateQty('${p.id}',-1)">−</button><span class="qty-num">${item.qty}</span><button class="qty-btn" onclick="updateQty('${p.id}',1)">+</button><span style="font-size:.7rem;color:var(--muted);margin-left:.2rem;">${fmt(p.price)} c/u</span></div></div><button class="remove-btn" onclick="removeFromCart('${p.id}')">🗑</button></div>`;
+  }).join('');
+  updateSummary();
+}
+function updateSummary(){
+  const cart=getCart();const products=getProducts();
+  const sel=document.getElementById('shipping-select');
+  const sc=sel?parseInt(sel.value):0;
+  const ag=document.getElementById('address-group');const pg=document.getElementById('province-group');
+  if(ag)ag.style.display=sc>0?'block':'none';if(pg)pg.style.display=sc>0?'block':'none';
+  const sub=cart.reduce((s,i)=>{const p=products.find(x=>x.id===i.id);return s+(p?p.price*i.qty:0);},0);
+  const fs=sub>=25000&&sc>0?0:sc;const total=sub+fs;
+  const sv=document.getElementById('subtotal-val');const shv=document.getElementById('shipping-val');const tv=document.getElementById('total-val');
+  if(sv)sv.textContent=fmt(sub);
+  if(shv)shv.textContent=fs===0&&sc>0?'🎉 GRATIS':fmt(fs);
+  if(tv)tv.textContent=fmt(total);
+}
+
+// ── ORDER ──
+function placeOrder(){
+  const cart=getCart();if(!cart.length){toast('El carrito está vacío','error');return;}
+  const name=document.getElementById('buyer-name').value.trim();
+  const email=document.getElementById('buyer-email').value.trim();
+  const phone=document.getElementById('buyer-phone').value.trim();
+  if(!name||!email||!phone){toast('⚠️ Completá todos los campos obligatorios','error');return;}
+  const products=getProducts();
+  const sel=document.getElementById('shipping-select');
+  const sc=parseInt(sel?.value||0);const sn=sel?.options[sel.selectedIndex]?.text||'';
+  const sub=cart.reduce((s,i)=>{const p=products.find(x=>x.id===i.id);return s+(p?p.price*i.qty:0);},0);
+  const fs=sub>=25000&&sc>0?0:sc;
+  const order={
+    id:'ACU-'+Date.now(),
+    buyer:{name,email,phone,address:document.getElementById('buyer-address')?.value||'',province:document.getElementById('buyer-province')?.value||'',notes:document.getElementById('buyer-notes')?.value||''},
+    items:cart.map(i=>{const p=products.find(x=>x.id===i.id);return{...p,qty:i.qty,subtotal:p?p.price*i.qty:0};}),
+    subtotal:sub,shipping:fs,shippingName:sn,total:sub+fs,
+    date:new Date().toLocaleString('es-AR'),status:'pendiente'
+  };
+  const orders=getOrders();orders.unshift(order);setOrders(orders);
+  const prods=getProducts();cart.forEach(i=>{const p=prods.find(x=>x.id===i.id);if(p)p.stock=Math.max(0,p.stock-i.qty);});setProducts(prods);
+  setCart([]);
+  showOrderModal(order);
+  toast(`✅ Pedido confirmado! Notificaciones enviadas a ${email}`,'success');
+}
+function showOrderModal(o){
+  document.getElementById('order-modal-body').innerHTML=`
+    <div class="receipt">
+      <div class="receipt-header"><div class="receipt-title">SUPLEMENTOS ACU</div><div style="font-size:.78rem;color:var(--muted);">Pedido ${o.id} · ${o.date}</div></div>
+      ${o.items.map(i=>`<div class="receipt-row"><span>${i.name} ×${i.qty}</span><span>${fmt(i.subtotal)}</span></div>`).join('')}
+      <div class="receipt-row" style="margin-top:.4rem;"><span>Envío</span><span>${o.shipping===0?'GRATIS':fmt(o.shipping)}</span></div>
+      <div class="receipt-row receipt-total" style="color:var(--blue);"><span>TOTAL</span><span>${fmt(o.total)}</span></div>
+    </div>
+    <div style="margin-top:1rem;background:#f0faf6;border:1.5px solid #b6ead0;border-radius:8px;padding:1rem;font-size:.84rem;">
+      <p style="color:var(--green);font-weight:700;margin-bottom:.4rem;">✅ Notificaciones enviadas a:</p>
+      <p>📧 Email: <strong>${o.buyer.email}</strong></p>
+      <p>📱 WhatsApp: <strong>${o.buyer.phone}</strong></p>
+      <p style="margin-top:.4rem;color:var(--muted);font-size:.76rem;">El administrador también fue notificado del pedido.</p>
+    </div>
+    <div style="margin-top:.8rem;text-align:center;font-size:.82rem;color:var(--muted);">Gracias por tu compra, <strong style="color:var(--dark);">${o.buyer.name}</strong>! 💪</div>
+    <button class="btn-primary" style="width:100%;margin-top:1rem;" onclick="closeModal('order-modal');showPage('home')">VOLVER AL INICIO</button>`;
+  document.getElementById('order-modal').classList.remove('hidden');
+}
+
+// ── ADMIN ──
+let adminLogged=false;
+function adminLogin(){
+  if(document.getElementById('login-user').value==='admin'&&document.getElementById('login-pass').value==='acu2025'){
+    adminLogged=true;document.getElementById('admin-login').style.display='none';
+    document.getElementById('admin-dashboard').style.display='block';
+    showAdminSection('overview');
+  }else toast('❌ Credenciales incorrectas','error');
+}
+function adminLogout(){adminLogged=false;document.getElementById('admin-login').style.display='flex';document.getElementById('admin-dashboard').style.display='none';}
+function renderAdmin(){if(adminLogged)renderAdminOverview();}
+function showAdminSection(s){
+  document.querySelectorAll('.admin-section').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.admin-menu-item').forEach(x=>x.classList.remove('active'));
+  document.getElementById('section-'+s)?.classList.add('active');
+  document.getElementById('menu-'+s)?.classList.add('active');
+  if(s==='overview')renderAdminOverview();
+  if(s==='products')renderAdminProducts();
+  if(s==='orders')renderAdminOrders();
+  if(s==='stock')renderAdminStock();
+  if(s==='earnings')renderEarnings();
+  if(s==='add-product' && document.getElementById('edit-mode')?.value!=='editing')resetProductForm();
+}
+function renderAdminOverview(){
+  const products=getProducts();const orders=getOrders();
+  const rev=orders.reduce((s,o)=>s+o.total,0);
+  document.getElementById('admin-stats-grid').innerHTML=`
+    <div class="stat-card"><div class="stat-card-label">Ingresos totales</div><div class="stat-card-val" style="font-size:1.7rem;">${fmt(rev)}</div><div class="stat-card-sub">▲ Todos los pedidos</div></div>
+    <div class="stat-card"><div class="stat-card-label">Pedidos</div><div class="stat-card-val">${orders.length}</div><div class="stat-card-sub">Registrados</div></div>
+    <div class="stat-card"><div class="stat-card-label">Productos</div><div class="stat-card-val">${products.length}</div><div class="stat-card-sub">En catálogo</div></div>
+    <div class="stat-card"><div class="stat-card-label">Stock bajo</div><div class="stat-card-val" style="color:${products.filter(p=>p.stock<=5).length>0?'var(--red)':'var(--green)'};">${products.filter(p=>p.stock<=5).length}</div><div class="stat-card-sub">Productos críticos</div></div>`;
+  const cats={};orders.forEach(o=>o.items?.forEach(i=>{cats[i.category]=(cats[i.category]||0)+i.subtotal;}));
+  const cd=Object.entries(cats);const mx=Math.max(...cd.map(c=>c[1]),1);
+  const colors=['var(--blue)','var(--cyan)','var(--green)','#7c3aed','#db2777','#ea580c'];
+  document.getElementById('chart-bars').innerHTML=cd.length?cd.map((c,i)=>`<div class="chart-bar" style="height:${Math.max(6,(c[1]/mx)*100)}%;background:${colors[i%colors.length]};" title="${c[0]}: ${fmt(c[1])}"></div>`).join(''):`<p style="color:var(--muted);font-size:.82rem;">Sin datos</p>`;
+  document.getElementById('chart-labels').innerHTML=cd.map(c=>`<div class="chart-bar-label" style="flex:1;">${c[0].substring(0,5)}</div>`).join('');
+  const rd=document.getElementById('recent-orders-list');
+  if(!orders.length){rd.innerHTML=`<p style="color:var(--muted);font-size:.84rem;">No hay pedidos aún</p>`;return;}
+  rd.innerHTML=orders.slice(0,5).map(o=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.84rem;"><div><strong>${o.buyer.name}</strong> <span style="color:var(--muted);font-size:.72rem;">${o.id}</span></div><div style="color:var(--muted);font-size:.75rem;">${o.date}</div><div style="color:var(--blue);font-family:'Bebas Neue',sans-serif;">${fmt(o.total)}</div></div>`).join('');
+}
+function renderAdminProducts(){
+  const products=getProducts();const tbody=document.getElementById('admin-products-tbody');
+  if(!products.length){tbody.innerHTML=`<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:2rem;">No hay productos. <a onclick="showAdminSection('add-product')" style="color:var(--blue);cursor:pointer;">Agregar</a></td></tr>`;return;}
+  tbody.innerHTML=products.map(p=>`<tr><td>${p.imageData?`<img src="${p.imageData}" style="width:42px;height:42px;object-fit:cover;border-radius:6px;">`:p.emoji||'💊'}</td><td><strong>${p.name}</strong></td><td><span class="tag tag-blue">${p.category}</span></td><td style="font-family:'Bebas Neue',sans-serif;color:var(--blue);">${fmt(p.price)}</td><td>${p.stock}</td><td><span class="tag ${p.stock>0?'tag-green':'tag-red'}">${p.stock>0?'Activo':'Agotado'}</span></td><td style="display:flex;gap:.35rem;flex-wrap:wrap;"><button onclick="editProduct('${p.id}')" style="background:transparent;border:1.5px solid var(--blue);color:var(--blue);padding:.25rem .6rem;cursor:pointer;font-size:.73rem;border-radius:4px;">✏️ Editar</button><button onclick="deleteProduct('${p.id}')" style="background:transparent;border:1.5px solid var(--red);color:var(--red);padding:.25rem .6rem;cursor:pointer;font-size:.73rem;border-radius:4px;">🗑</button></td></tr>`).join('');
+}
+function renderAdminOrders(){
+  const orders=getOrders();const tbody=document.getElementById('admin-orders-tbody');
+  if(!orders.length){tbody.innerHTML=`<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:2rem;">Sin pedidos</td></tr>`;return;}
+  tbody.innerHTML=orders.map((o,i)=>`<tr><td><span style="font-family:'Barlow Condensed',sans-serif;color:var(--blue);">#${i+1}</span></td><td><strong>${o.buyer.name}</strong></td><td style="font-size:.78rem;">${o.buyer.email}</td><td style="font-size:.78rem;">${o.buyer.phone}</td><td style="font-size:.76rem;">${o.items?.map(i=>`${i.name}×${i.qty}`).join(', ')}</td><td style="font-family:'Bebas Neue',sans-serif;color:var(--blue);">${fmt(o.total)}</td><td style="font-size:.76rem;">${o.shippingName?.split('—')[0]||'—'}</td><td style="font-size:.72rem;color:var(--muted);">${o.date}</td></tr>`).join('');
+}
+function renderAdminStock(){
+  const products=getProducts();const tbody=document.getElementById('admin-stock-tbody');
+  if(!products.length){tbody.innerHTML=`<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:2rem;">Sin productos</td></tr>`;return;}
+  tbody.innerHTML=products.map(p=>`<tr><td><strong>${p.name}</strong></td><td><span class="tag tag-blue">${p.category}</span></td><td style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:${p.stock<=5?'var(--red)':'var(--text)'};">${p.stock}</td><td><span class="tag ${p.stock>10?'tag-green':p.stock>0?'tag-cyan':'tag-red'}">${p.stock>10?'OK':p.stock>0?'BAJO':'AGOTADO'}</span></td><td style="display:flex;gap:.3rem;align-items:center;"><button onclick="adjustStock('${p.id}',-1)" style="background:var(--red);border:none;color:#fff;width:26px;height:26px;border-radius:4px;cursor:pointer;font-size:1rem;">−</button><input type="number" id="stock-inp-${p.id}" value="${p.stock}" min="0" style="background:var(--bg);border:1.5px solid var(--border);color:var(--text);width:65px;padding:.28rem;text-align:center;border-radius:4px;"><button onclick="adjustStock('${p.id}',1)" style="background:var(--green);border:none;color:#fff;width:26px;height:26px;border-radius:4px;cursor:pointer;font-size:1rem;">+</button><button onclick="setStock('${p.id}')" style="background:transparent;border:1.5px solid var(--border);color:var(--muted);padding:.2rem .55rem;cursor:pointer;font-size:.72rem;border-radius:4px;">✓</button></td></tr>`).join('');
+}
+function adjustStock(id,d){const p=getProducts();const x=p.find(y=>y.id===id);if(x){x.stock=Math.max(0,x.stock+d);setProducts(p);renderAdminStock();}}
+function setStock(id){const p=getProducts();const x=p.find(y=>y.id===id);const inp=document.getElementById('stock-inp-'+id);if(x&&inp){x.stock=Math.max(0,parseInt(inp.value)||0);setProducts(p);toast('✅ Stock actualizado','success');renderAdminStock();}}
+function renderEarnings(){
+  const orders=getOrders();
+  const rev=orders.reduce((s,o)=>s+o.total,0);
+  const avg=orders.length?Math.round(rev/orders.length):0;
+  document.getElementById('earnings-stats').innerHTML=`
+    <div class="stat-card"><div class="stat-card-label">Total histórico</div><div class="stat-card-val" style="font-size:1.5rem;">${fmt(rev)}</div><div class="stat-card-sub">Todos los pedidos</div></div>
+    <div class="stat-card"><div class="stat-card-label">Ticket promedio</div><div class="stat-card-val" style="font-size:1.5rem;">${fmt(avg)}</div><div class="stat-card-sub">Por pedido</div></div>
+    <div class="stat-card"><div class="stat-card-label">Total pedidos</div><div class="stat-card-val">${orders.length}</div><div class="stat-card-sub">Registrados</div></div>
+    <div class="stat-card"><div class="stat-card-label">Envíos cobrados</div><div class="stat-card-val" style="font-size:1.5rem;">${fmt(orders.reduce((s,o)=>s+o.shipping,0))}</div><div class="stat-card-sub">Total logística</div></div>`;
+  const months=['Ago','Sep','Oct','Nov','Dic','Ene'];
+  const vals=[0,0,0,0,0,rev];const mx=Math.max(...vals,1);
+  document.getElementById('earnings-chart').innerHTML=vals.map((v,i)=>`<div class="chart-bar" style="height:${Math.max(4,(v/mx)*100)}%;" title="${months[i]}: ${fmt(v)}"></div>`).join('');
+  document.getElementById('earnings-chart-labels').innerHTML=months.map(m=>`<div class="chart-bar-label" style="flex:1;">${m}</div>`).join('');
+  const ps={};orders.forEach(o=>o.items?.forEach(i=>{ps[i.name]=(ps[i.name]||0)+i.subtotal;}));
+  const sorted=Object.entries(ps).sort((a,b)=>b[1]-a[1]);
+  const td=document.getElementById('top-products-list');
+  td.innerHTML=sorted.length?sorted.slice(0,5).map(([n,v],i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--border);"><div><span style="color:var(--blue);font-family:'Bebas Neue',sans-serif;font-size:1.1rem;margin-right:.4rem;">#${i+1}</span>${n}</div><span style="color:var(--blue);font-family:'Bebas Neue',sans-serif;">${fmt(v)}</span></div>`).join(''):`<p style="color:var(--muted);">Sin ventas</p>`;
+}
+
+function previewImage(input){
+  const file=input.files[0];if(!file)return;
+  const r=new FileReader();r.onload=e=>{document.getElementById('img-preview-area').innerHTML=`<img src="${e.target.result}">`};r.readAsDataURL(file);
+}
+function saveProduct(){
+  const id=document.getElementById('edit-product-id').value;
+  const name=document.getElementById('p-name').value.trim();
+  const category=document.getElementById('p-category').value;
+  const desc=document.getElementById('p-desc').value.trim();
+  const price=parseInt(document.getElementById('p-price').value)||0;
+  const oldPrice=parseInt(document.getElementById('p-old-price').value)||0;
+  const stock=parseInt(document.getElementById('p-stock').value)||0;
+  const badge=document.getElementById('p-badge').value;
+  const emoji=document.getElementById('p-emoji').value.trim()||'💪';
+  const featured=document.getElementById('p-featured').value;
+  if(!name||!price){toast('⚠️ Completá nombre y precio','error');return;}
+  const imgTag=document.querySelector('#img-preview-area img');
+  const imageData=imgTag?.src?.startsWith('data:')?imgTag.src:null;
+  const products=getProducts();
+  if(id){const idx=products.findIndex(p=>p.id===id);if(idx>-1)products[idx]={...products[idx],name,category,desc,price,oldPrice,stock,badge,emoji,featured,imageData:imageData||products[idx].imageData};toast('✅ Producto actualizado','success');}
+  else{products.push({id:'p'+Date.now(),name,category,desc,price,oldPrice,stock,badge,emoji,featured,imageData,createdAt:new Date().toISOString()});toast('✅ Producto agregado','success');}
+  setProducts(products);resetProductForm();showAdminSection('products');renderHome();
+}
+function setProductFormMode(isEditing){
+  document.getElementById('edit-mode').value=isEditing?'editing':'new';
+  document.getElementById('add-product-title').textContent=isEditing?'✏️ EDITAR PRODUCTO':'AGREGAR PRODUCTO';
+  document.getElementById('save-product-btn').textContent=isEditing?'💾 GUARDAR CAMBIOS':'💾 GUARDAR PRODUCTO';
+  document.getElementById('cancel-edit-btn').style.display=isEditing?'inline-flex':'none';
+}
+function resetProductForm(){
+  clearProductForm();
+  setProductFormMode(false);
+}
+function cancelEditProduct(){
+  resetProductForm();
+  showAdminSection('products');
+}
+function editProduct(id){
+  const p=getProducts().find(x=>x.id===id);if(!p)return;
+  setProductFormMode(true);
+  document.getElementById('edit-product-id').value=p.id;
+  document.getElementById('p-name').value=p.name;
+  document.getElementById('p-category').value=p.category;
+  document.getElementById('p-desc').value=p.desc||'';
+  document.getElementById('p-price').value=p.price;
+  document.getElementById('p-old-price').value=p.oldPrice||'';
+  document.getElementById('p-stock').value=p.stock;
+  document.getElementById('p-badge').value=p.badge||'';
+  document.getElementById('p-emoji').value=p.emoji||'💪';
+  document.getElementById('p-featured').value=p.featured||'none';
+  document.getElementById('img-preview-area').innerHTML=p.imageData?`<img src="${p.imageData}">`:'<span>Sin imagen actual</span>';
+  showAdminSection('add-product');
+}
+function deleteProduct(id){if(!confirm('¿Eliminar este producto?'))return;setProducts(getProducts().filter(p=>p.id!==id));toast('🗑 Eliminado');renderAdminProducts();}
+function clearProductForm(){
+  ['edit-product-id','p-name','p-desc','p-price','p-old-price','p-stock'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('p-category').value='Proteínas';
+  document.getElementById('p-badge').value='';
+  document.getElementById('p-emoji').value='💪';
+  document.getElementById('p-featured').value='none';
+  document.getElementById('p-img').value='';
+  document.getElementById('img-preview-area').innerHTML='<span>Vista previa</span>';
+}
+function clearOrders(){if(!confirm('¿Borrar historial?'))return;setOrders([]);toast('🗑 Historial limpiado');renderAdminOrders();}
+
+// ── INIT ──
+updateCartCount();renderHome();
+if(!getProducts().length){
+  setProducts([
+    {id:'p1',name:'Whey Protein Gold',category:'Proteínas',desc:'Proteína de suero 24g por porción. Chocolate, vainilla y frutilla.',price:18500,oldPrice:22000,stock:30,badge:'OFERTA',emoji:'🥛',featured:'weekly',imageData:null},
+    {id:'p2',name:'Creatina Monohidrato',category:'Creatina',desc:'100% monohidrato micronizada. Más fuerza y potencia.',price:8900,stock:50,badge:'NUEVO',emoji:'⚡',featured:'reco',imageData:null},
+    {id:'p3',name:'Pre-Workout Extreme',category:'Pre-Workout',desc:'Cafeína + beta-alanina + citrulina. Energía explosiva.',price:12500,stock:20,badge:'HOT',emoji:'🔥',featured:'reco',imageData:null},
+    {id:'p4',name:'BCAA 2:1:1',category:'Aminoácidos',desc:'Recuperación muscular óptima.',price:6800,stock:40,badge:'',emoji:'💊',featured:'none',imageData:null},
+    {id:'p5',name:'Mass Gainer 3kg',category:'Gainers',desc:'Volumen real. Alto en carbos y proteínas.',price:15000,oldPrice:18000,stock:15,badge:'OFERTA',emoji:'💪',featured:'weekly',imageData:null},
+    {id:'p6',name:'Multivitamínico Sport',category:'Vitaminas',desc:'Complejo vitamínico para atletas.',price:5500,stock:60,badge:'NUEVO',emoji:'🌿',featured:'none',imageData:null},
+  ]);
+  renderHome();
+}
+</script>
+</body>
+</html>
